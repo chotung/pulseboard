@@ -1,0 +1,68 @@
+version: '3.8'
+
+services:
+  # Redis message queue
+  redis:
+    image: redis:7-alpine
+    container_name: pulseboard-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    command: redis-server --appendonly yes
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    networks:
+      - pulseboard-net
+    restart: unless-stopped
+
+  # Go ingestion service
+  ingest-go:
+    build:
+      context: ./ingest-go
+      dockerfile: Dockerfile
+    container_name: pulseboard-ingest
+    ports:
+      - "8080:8080"
+    environment:
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - PORT=8080
+      - LOG_LEVEL=info
+    depends_on:
+      redis:
+        condition: service_healthy
+    networks:
+      - pulseboard-net
+    restart: unless-stopped
+
+  # Python analytics service
+  analytics-py:
+    build:
+      context: ./analytics-py
+      dockerfile: Dockerfile
+    container_name: pulseboard-analytics
+    ports:
+      - "5000:5000"
+    environment:
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - PORT=5000
+      - FLASK_ENV=production
+    depends_on:
+      redis:
+        condition: service_healthy
+    networks:
+      - pulseboard-net
+    restart: unless-stopped
+
+networks:
+  pulseboard-net:
+    driver: bridge
+
+volumes:
+  redis-data:
+    driver: local
