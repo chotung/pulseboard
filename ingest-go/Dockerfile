@@ -1,43 +1,19 @@
 # Build stage
 FROM golang:1.21-alpine AS builder
 
-# Install build dependencies
-RUN apk add --no-cache git ca-certificates tzdata
-
 WORKDIR /build
 
-# Copy go mod files
-COPY go.mod go.sum* ./
-
-# Download dependencies
-RUN go mod download
-
-# Copy source code
 COPY . .
 
-# Build the binary
-RUN CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build \
-    -ldflags='-w -s -extldflags "-static"' \
-    -o ingest-api .
+RUN CGO_ENABLED=0 go build -o ingest-api .
 
 # Final stage
-FROM scratch
+FROM alpine:latest
 
-# Copy ca-certificates for HTTPS requests
-COPY --from=builder /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/
+RUN apk add --no-cache ca-certificates
 
-# Copy timezone data
-COPY --from=builder /usr/share/zoneinfo /usr/share/zoneinfo
-
-# Copy the binary
 COPY --from=builder /build/ingest-api /ingest-api
 
-# Expose port
 EXPOSE 8080
 
-# Health check
-HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
-    CMD ["/ingest-api", "healthcheck"]
-
-# Run the binary
-ENTRYPOINT ["/ingest-api"]
+CMD ["/ingest-api"]
