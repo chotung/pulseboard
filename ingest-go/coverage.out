@@ -1,0 +1,18 @@
+mode: set
+github.com/charlie/pulseboard/ingest-go/main.go:22.13,25.21 2 0
+github.com/charlie/pulseboard/ingest-go/main.go:25.21,27.3 1 0
+github.com/charlie/pulseboard/ingest-go/main.go:28.2,29.21 2 0
+github.com/charlie/pulseboard/ingest-go/main.go:29.21,31.3 1 0
+github.com/charlie/pulseboard/ingest-go/main.go:33.2,38.16 3 0
+github.com/charlie/pulseboard/ingest-go/main.go:38.16,40.3 1 0
+github.com/charlie/pulseboard/ingest-go/main.go:42.2,44.50 3 0
+github.com/charlie/pulseboard/ingest-go/main.go:47.33,51.2 3 1
+github.com/charlie/pulseboard/ingest-go/main.go:53.62,54.33 1 1
+github.com/charlie/pulseboard/ingest-go/main.go:54.33,57.3 2 0
+github.com/charlie/pulseboard/ingest-go/main.go:59.2,60.63 2 1
+github.com/charlie/pulseboard/ingest-go/main.go:60.63,63.3 2 1
+github.com/charlie/pulseboard/ingest-go/main.go:66.2,66.71 1 1
+github.com/charlie/pulseboard/ingest-go/main.go:66.71,69.3 2 1
+github.com/charlie/pulseboard/ingest-go/main.go:72.2,72.24 1 1
+github.com/charlie/pulseboard/ingest-go/main.go:72.24,75.3 2 1
+github.com/charlie/pulseboard/ingest-go/main.go:77.2,78.36 2 1
